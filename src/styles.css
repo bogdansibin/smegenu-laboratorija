@@ -189,3 +189,17 @@ textarea { font-weight: 400; line-height: 1.5; resize: vertical; }
 .word .bar { grid-area: b; }
 .word small { grid-area: p; font-size: 14px; }
 .gen-list { margin: 12px 0 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: 18px; }
+
+/* Neuron balance: blocks for and against */
+.scale { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 10px 0 8px; }
+.side { border: 3px solid var(--line); border-radius: 16px; padding: 10px 12px; display: grid; gap: 8px; align-content: start; }
+.side-pro { background: color-mix(in srgb, var(--mint) 18%, var(--panel)); }
+.side-con { background: color-mix(in srgb, var(--tomato) 15%, var(--panel)); }
+.side-head { display: flex; justify-content: space-between; align-items: center; }
+.side-total { font: 800 24px/1 "Baloo 2", sans-serif; }
+.side-item { display: grid; gap: 4px; font-size: 15px; font-weight: 700; }
+.blocks { display: flex; flex-wrap: wrap; gap: 3px; }
+.blocks i { width: 18px; height: 18px; border: 2px solid var(--line); border-radius: 4px; }
+.side-pro .blocks i { background: var(--mint); }
+.side-con .blocks i { background: var(--tomato); }
+.verdict-why { font-weight: 700; }

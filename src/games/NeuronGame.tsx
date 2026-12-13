@@ -27,6 +27,17 @@ export default function NeuronGame({ mission }: GameProps) {
     if (bias === -6) mission('lazy')
   }, [fire, raining, bias, mission])
 
+  const items = [...clues.filter((c) => c.on && c.w !== 0).map((c) => ({ label: c.label, n: c.w })), ...(bias !== 0 ? [{ label: 'Nuotaika', n: bias }] : [])]
+  const pro = items.filter((x) => x.n > 0)
+  const con = items.filter((x) => x.n < 0).map((x) => ({ ...x, n: -x.n }))
+  const proN = pro.reduce((s, x) => s + x.n, 0)
+  const conN = con.reduce((s, x) => s + x.n, 0)
+  const why = fire
+    ? `„Už“ pusėje daugiau kaladėlių (${proN} prieš ${conN}), todėl neuronas sako „taip“.`
+    : proN === conN
+      ? `Kaladėlių po lygiai (${proN} ir ${conN}). Kad neuronas pasakytų „taip“, „už“ pusėje jų turi būti daugiau.`
+      : `„Prieš“ pusėje daugiau kaladėlių (${conN} prieš ${proN}), todėl neuronas sako „ne“.`
+
   const update = (i: number, patch: Partial<Clue>) => setClues((cs) => cs.map((c, k) => (k === i ? { ...c, ...patch } : c)))
   const ink = 'var(--line)'
 
@@ -81,11 +92,39 @@ export default function NeuronGame({ mission }: GameProps) {
         <p className="say" style={{ color: fire ? 'var(--mint)' : undefined }}>
           {fire ? 'Taip! Einam į parką' : 'Ne, šiandien liekam namie'}
         </p>
-        <p className="hint">
-          Taškai = {clues.map((c) => `${c.on ? 1 : 0} × ${c.w}`).join(' + ')} + ({bias}) = <b>{sum}</b>. {fire ? 'Daugiau nei 0, todėl neuronas sako „taip“.' : 'Ne daugiau nei 0, todėl neuronas sako „ne“.'}
-        </p>
-        <p className="hint">Keisk svorius slankikliais. Tai ir yra mokymasis: DI pats suka šiuos svorius, kol atsakymai tampa teisingi.</p>
+        <div className="scale">
+          <Side title="Už parką" kind="pro" items={pro} />
+          <Side title="Prieš" kind="con" items={con} />
+        </div>
+        <p className="verdict-why">{why}</p>
+        <p className="hint">Kiekviena įjungta užuomina prideda tiek kaladėlių, koks jos svoris. Laimi pusė, kurioje kaladėlių daugiau. Keisk svorius slankikliais: tai ir yra mokymasis.</p>
       </div>
+    </div>
+  )
+}
+
+function Side({ title, kind, items }: { title: string; kind: 'pro' | 'con'; items: { label: string; n: number }[] }) {
+  const total = items.reduce((s, x) => s + x.n, 0)
+  return (
+    <div className={`side side-${kind}`}>
+      <div className="side-head">
+        <b>{title}</b>
+        <span className="side-total">{total}</span>
+      </div>
+      {items.length ? (
+        items.map((x) => (
+          <div key={x.label} className="side-item">
+            <span>{x.label}</span>
+            <span className="blocks" aria-label={`${x.n} kaladėlės`}>
+              {Array.from({ length: x.n }, (_, i) => (
+                <i key={i} />
+              ))}
+            </span>
+          </div>
+        ))
+      ) : (
+        <p className="hint">Nieko</p>
+      )}
     </div>
   )
 }
