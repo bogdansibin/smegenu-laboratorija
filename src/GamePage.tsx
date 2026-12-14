@@ -1,15 +1,16 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import Header from './components/Header'
+import Header, { countStars } from './components/Header'
 import { Robot, Star } from './components/Art'
 import { GAMES, gameById } from './games/registry'
-import { completeMission, useProgress } from './lib/progress'
+import { completeMission, getProgress, useProgress } from './lib/progress'
+import { unlockedAt } from './lib/robot'
 
 export default function GamePage() {
   const { id } = useParams()
   const game = gameById(id)
   const progress = useProgress()
-  const [toast, setToast] = useState<string | null>(null)
+  const [toast, setToast] = useState<{ text: string; unlocked: string[] } | null>(null)
   const timer = useRef<number>()
 
   useEffect(() => {
@@ -27,7 +28,7 @@ export default function GamePage() {
       if (!game) return
       const m = game.missions.find((x) => x.id === missionId)
       if (m && completeMission(game.id, missionId)) {
-        setToast(m.text)
+        setToast({ text: m.text, unlocked: unlockedAt(countStars(getProgress())) })
         window.clearTimeout(timer.current)
         timer.current = window.setTimeout(() => setToast(null), 4500)
       }
@@ -65,7 +66,7 @@ export default function GamePage() {
       <main className="page" style={{ ['--c' as string]: game.color }}>
         <div className="game-title">
           <Link to="/" className="back">
-            Visi žaidimai
+            Į DI miestą
           </Link>
           <h1>{game.title}</h1>
           <p>{game.tagline}</p>
@@ -103,7 +104,7 @@ export default function GamePage() {
               <p>{game.realWorld}</p>
             </div>
             <Link className="btn btn-big next" to={`/zaidimas/${nextGame.id}`}>
-              Kitas žaidimas: {nextGame.title}
+              Kitas pastatas: {nextGame.title}
             </Link>
           </aside>
         </div>
@@ -115,7 +116,12 @@ export default function GamePage() {
             <Robot size={56} />
             <div>
               <b>Nauja žvaigždutė!</b>
-              <span>{toast}</span>
+              <span>{toast.text}</span>
+              {toast.unlocked.length > 0 && (
+                <Link to="/robotas" className="toast-unlock">
+                  Nauja roboto detalė: {toast.unlocked.join(', ')}
+                </Link>
+              )}
             </div>
           </>
         )}

@@ -1,17 +1,43 @@
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { GAMES } from '../games/registry'
-import { useProgress } from '../lib/progress'
+import { useProgress, type Progress } from '../lib/progress'
 import { Star } from './Art'
+
+export function countStars(progress: Progress) {
+  return GAMES.reduce((n, g) => n + (progress[g.id]?.filter((m) => g.missions.some((x) => x.id === m)).length ?? 0), 0)
+}
 
 export function useStarCount() {
   const progress = useProgress()
   const total = GAMES.reduce((n, g) => n + g.missions.length, 0)
-  const got = GAMES.reduce((n, g) => n + (progress[g.id]?.filter((m) => g.missions.some((x) => x.id === m)).length ?? 0), 0)
-  return { got, total }
+  return { got: countStars(progress), total }
+}
+
+const CLASS_KEY = 'smegenu-laboratorija:class-mode'
+
+function useClassMode(): [boolean, () => void] {
+  const [on, setOn] = useState(() => {
+    try {
+      return localStorage.getItem(CLASS_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
+  useEffect(() => {
+    document.documentElement.classList.toggle('class-mode', on)
+    try {
+      localStorage.setItem(CLASS_KEY, on ? '1' : '0')
+    } catch {
+      /* storage may be unavailable */
+    }
+  }, [on])
+  return [on, () => setOn((v) => !v)]
 }
 
 export default function Header() {
   const { got, total } = useStarCount()
+  const [classMode, toggleClass] = useClassMode()
   return (
     <header className="topbar">
       <Link to="/" className="logo">
@@ -23,10 +49,17 @@ export default function Header() {
         </svg>
         Smegenų laboratorija
       </Link>
-      <span className="starcount" aria-label={`Surinkta žvaigždučių: ${got} iš ${total}`}>
-        <Star on size={26} />
-        <b>{got}</b>&nbsp;/ {total}
-      </span>
+      <nav className="nav">
+        <NavLink to="/robotas">Mano robotas</NavLink>
+        <NavLink to="/mokytojams">Mokytojams</NavLink>
+        <button className={`nav-toggle${classMode ? ' on' : ''}`} aria-pressed={classMode} onClick={toggleClass}>
+          Klasės ekranas
+        </button>
+        <Link to="/robotas" className="starcount" aria-label={`Surinkta žvaigždučių: ${got} iš ${total}`}>
+          <Star on size={26} />
+          <b>{got}</b>&nbsp;/ {total}
+        </Link>
+      </nav>
     </header>
   )
 }

@@ -1,35 +1,131 @@
 import type { ReactNode } from 'react'
+import { useRobotLook, type RobotLook } from '../lib/robot'
 
 const INK = '#1a1640'
 
-/** Robis, the site's robot guide. */
-export function Robot({ size = 160, wave = false }: { size?: number; wave?: boolean }) {
+const starPath = (cx: number, cy: number, r: number) =>
+  Array.from({ length: 10 }, (_, i) => {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5
+    const rr = i % 2 ? r * 0.45 : r
+    return `${i ? 'L' : 'M'}${(cx + Math.cos(a) * rr).toFixed(1)} ${(cy + Math.sin(a) * rr).toFixed(1)}`
+  }).join('') + 'Z'
+
+/** Robis, the site's robot guide, dressed in the parts the child picked. */
+export function Robot({ size = 160, wave = false, look: given }: { size?: number; wave?: boolean; look?: RobotLook }) {
+  const saved = useRobotLook()
+  const look = given ?? saved
+  const body = look.color
+  const accent = body === '#ffcc1a' ? '#2b4cff' : '#ffcc1a'
+  const line = { stroke: INK, strokeWidth: 5 }
   return (
-    <svg className="robot" width={size} height={size * 1.15} viewBox="0 0 200 230" aria-hidden="true">
-      <ellipse cx="100" cy="220" rx="62" ry="8" fill={INK} opacity=".18" />
-      <line x1="100" y1="34" x2="100" y2="12" stroke={INK} strokeWidth="6" strokeLinecap="round" />
-      <circle cx="100" cy="12" r="10" fill="#ffcc1a" stroke={INK} strokeWidth="5" />
-      <rect x="32" y="34" width="136" height="104" rx="34" fill="#2b4cff" stroke={INK} strokeWidth="6" />
-      <rect x="50" y="52" width="100" height="66" rx="22" fill="#e9f0ff" stroke={INK} strokeWidth="5" />
-      <circle cx="78" cy="82" r="10" fill={INK} />
-      <circle cx="122" cy="82" r="10" fill={INK} />
-      <circle cx="81" cy="79" r="3.5" fill="#fff" />
-      <circle cx="125" cy="79" r="3.5" fill="#fff" />
+    <svg className="robot" width={size} height={size * 1.28} viewBox="0 0 200 256" aria-hidden="true">
+      <ellipse cx="100" cy="248" rx="62" ry="7" fill={INK} opacity=".18" />
+
+      {look.legs === 'kojos' && (
+        <g {...line}>
+          <rect x="70" y="200" width="18" height="34" rx="6" fill="#c9c3d9" />
+          <rect x="112" y="200" width="18" height="34" rx="6" fill="#c9c3d9" />
+          <ellipse cx="76" cy="238" rx="17" ry="8" fill={accent} />
+          <ellipse cx="124" cy="238" rx="17" ry="8" fill={accent} />
+        </g>
+      )}
+      {look.legs === 'ratai' && (
+        <g {...line}>
+          <circle cx="76" cy="226" r="17" fill="#3a3566" />
+          <circle cx="124" cy="226" r="17" fill="#3a3566" />
+          <circle cx="76" cy="226" r="6" fill={accent} />
+          <circle cx="124" cy="226" r="6" fill={accent} />
+        </g>
+      )}
+      {look.legs === 'raketa' && (
+        <g>
+          <path d="M72 204q28 60 56 0z" fill="#ff8a3d" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+          <path d="M86 206q14 30 28 0z" fill="#ffcc1a" />
+        </g>
+      )}
+
+      {look.extra !== 'karuna' && look.antenna === 'kamuoliukas' && (
+        <g>
+          <line x1="100" y1="34" x2="100" y2="12" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+          <circle cx="100" cy="12" r="10" fill={accent} {...line} />
+        </g>
+      )}
+      {look.extra !== 'karuna' && look.antenna === 'dviguba' && (
+        <g>
+          <path d="M80 36L70 12M120 36l10-24" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+          <circle cx="70" cy="11" r="8" fill={accent} {...line} />
+          <circle cx="130" cy="11" r="8" fill="#ff7ab6" {...line} />
+        </g>
+      )}
+      {look.extra !== 'karuna' && look.antenna === 'sirdis' && (
+        <g>
+          <line x1="100" y1="34" x2="100" y2="20" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+          <path d="M100 22c-4-6-18-8-18 2 0 8 10 12 18 18 8-6 18-10 18-18 0-10-14-8-18-2z" transform="translate(0 -18)" fill="#ff4d3d" {...line} strokeLinejoin="round" />
+        </g>
+      )}
+      {look.extra !== 'karuna' && look.antenna === 'zvaigzde' && (
+        <g>
+          <line x1="100" y1="34" x2="100" y2="20" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+          <path d={starPath(100, 13, 14)} fill="#ffcc1a" {...line} strokeLinejoin="round" />
+        </g>
+      )}
+
+      <rect x="32" y="34" width="136" height="104" rx="34" fill={body} stroke={INK} strokeWidth="6" />
+      <rect x="50" y="52" width="100" height="66" rx="22" fill="#e9f0ff" {...line} />
+
+      {look.eyes === 'apvalios' && (
+        <g>
+          <circle cx="78" cy="82" r="10" fill={INK} />
+          <circle cx="122" cy="82" r="10" fill={INK} />
+          <circle cx="81" cy="79" r="3.5" fill="#fff" />
+          <circle cx="125" cy="79" r="3.5" fill="#fff" />
+        </g>
+      )}
+      {look.eyes === 'laimingos' && <path d="M68 86q10-14 20 0M112 86q10-14 20 0" stroke={INK} strokeWidth="6" fill="none" strokeLinecap="round" />}
+      {look.eyes === 'vizorius' && (
+        <g>
+          <rect x="58" y="70" width="84" height="24" rx="12" fill={INK} />
+          <rect x="66" y="77" width="30" height="8" rx="4" fill="#5ce1e6" />
+          <rect x="104" y="77" width="30" height="8" rx="4" fill="#5ce1e6" />
+        </g>
+      )}
+      {look.eyes === 'zvaigzdes' && (
+        <g strokeLinejoin="round">
+          <path d={starPath(78, 82, 13)} fill="#ffcc1a" stroke={INK} strokeWidth="3.5" />
+          <path d={starPath(122, 82, 13)} fill="#ffcc1a" stroke={INK} strokeWidth="3.5" />
+        </g>
+      )}
       <path d="M84 102q16 12 32 0" stroke={INK} strokeWidth="5" fill="none" strokeLinecap="round" />
       <circle cx="62" cy="104" r="6" fill="#ff7ab6" opacity=".8" />
       <circle cx="138" cy="104" r="6" fill="#ff7ab6" opacity=".8" />
-      <rect x="22" y="70" width="14" height="34" rx="7" fill="#ffcc1a" stroke={INK} strokeWidth="5" />
-      <rect x="164" y="70" width="14" height="34" rx="7" fill="#ffcc1a" stroke={INK} strokeWidth="5" />
-      <rect x="58" y="144" width="84" height="66" rx="20" fill="#2b4cff" stroke={INK} strokeWidth="6" />
-      <circle cx="100" cy="177" r="13" fill="#19c48a" stroke={INK} strokeWidth="5" />
+
+      {look.extra === 'ausines' ? (
+        <g>
+          <path d="M34 78Q34 18 100 18t66 60" stroke={INK} strokeWidth="12" fill="none" strokeLinecap="round" />
+          <path d="M34 78Q34 18 100 18t66 60" stroke="#ff4d3d" strokeWidth="5" fill="none" strokeLinecap="round" />
+          <rect x="16" y="62" width="24" height="46" rx="10" fill="#ff4d3d" {...line} />
+          <rect x="160" y="62" width="24" height="46" rx="10" fill="#ff4d3d" {...line} />
+        </g>
+      ) : (
+        <g>
+          <rect x="22" y="70" width="14" height="34" rx="7" fill={accent} {...line} />
+          <rect x="164" y="70" width="14" height="34" rx="7" fill={accent} {...line} />
+        </g>
+      )}
+      {look.extra === 'karuna' && <path d="M62 38l-4-30 22 16 20-22 20 22 22-16-4 30z" fill="#ffcc1a" {...line} strokeLinejoin="round" />}
+
+      <rect x="58" y="144" width="84" height="66" rx="20" fill={body} stroke={INK} strokeWidth="6" />
+      <circle cx="100" cy="177" r="13" fill="#19c48a" {...line} />
+      {look.extra === 'peteliske' && <path d="M100 146l-22-10v22zM100 146l22-10v22z" fill="#ff4d3d" {...line} strokeLinejoin="round" />}
+
       <g className={wave ? 'robot-wave' : undefined} style={{ transformOrigin: '146px 158px' }}>
         <path d="M146 158q30-8 34-44" stroke={INK} strokeWidth="14" fill="none" strokeLinecap="round" />
-        <path d="M146 158q30-8 34-44" stroke="#2b4cff" strokeWidth="6" fill="none" strokeLinecap="round" />
-        <circle cx="180" cy="110" r="11" fill="#ffcc1a" stroke={INK} strokeWidth="5" />
+        <path d="M146 158q30-8 34-44" stroke={body} strokeWidth="6" fill="none" strokeLinecap="round" />
+        <circle cx="180" cy="110" r="11" fill={accent} {...line} />
       </g>
       <path d="M54 158q-24 10-26 40" stroke={INK} strokeWidth="14" fill="none" strokeLinecap="round" />
-      <path d="M54 158q-24 10-26 40" stroke="#2b4cff" strokeWidth="6" fill="none" strokeLinecap="round" />
-      <circle cx="28" cy="200" r="11" fill="#ffcc1a" stroke={INK} strokeWidth="5" />
+      <path d="M54 158q-24 10-26 40" stroke={body} strokeWidth="6" fill="none" strokeLinecap="round" />
+      <circle cx="28" cy="200" r="11" fill={accent} {...line} />
     </svg>
   )
 }
@@ -154,4 +250,51 @@ export function Cover({ id }: { id: string }) {
     default:
       return frame(null, '#ddd')
   }
+}
+
+/** A building on the city map. `kind` picks the shape, `color` the roof and trim. */
+export function Building({ kind, color, size = 120 }: { kind: number; color: string; size?: number }) {
+  const line = { stroke: INK, strokeWidth: 4, strokeLinejoin: 'round' as const }
+  const windows = (xs: number[], ys: number[]) =>
+    xs.flatMap((x) => ys.map((y) => <rect key={`${x}-${y}`} x={x} y={y} width="14" height="14" rx="3" fill="#bfe6ff" {...line} strokeWidth={3} />))
+  return (
+    <svg width={size} height={size} viewBox="0 0 120 120" aria-hidden="true" className="bld-art">
+      <ellipse cx="60" cy="112" rx="48" ry="6" fill={INK} opacity=".18" />
+      {kind % 4 === 0 && (
+        <g>
+          <rect x="20" y="50" width="80" height="60" fill="#fff" {...line} />
+          <path d="M12 54L60 16l48 38z" fill={color} {...line} />
+          {windows([30, 76], [62])}
+          <rect x="50" y="80" width="20" height="30" rx="3" fill={INK} />
+        </g>
+      )}
+      {kind % 4 === 1 && (
+        <g>
+          <rect x="38" y="34" width="44" height="76" fill="#fff" {...line} />
+          <path d="M34 36a26 26 0 0 1 52 0z" fill={color} {...line} />
+          <line x1="60" y1="10" x2="60" y2="2" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+          {windows([46, 60], [46, 66])}
+          <rect x="52" y="88" width="16" height="22" rx="3" fill={INK} />
+        </g>
+      )}
+      {kind % 4 === 2 && (
+        <g>
+          <rect x="82" y="20" width="14" height="40" fill={color} {...line} />
+          <rect x="14" y="56" width="92" height="54" fill="#fff" {...line} />
+          <path d="M14 58l23-22v22l23-22v22l23-22v22l23-22v22z" fill={color} {...line} />
+          {windows([24, 53, 82], [70])}
+          <rect x="50" y="90" width="20" height="20" rx="3" fill={INK} />
+        </g>
+      )}
+      {kind % 4 === 3 && (
+        <g>
+          <rect x="18" y="62" width="84" height="48" fill="#fff" {...line} />
+          <path d="M18 64a42 42 0 0 1 84 0z" fill={color} {...line} />
+          <path d="M60 30l20-14" stroke={INK} strokeWidth="8" strokeLinecap="round" />
+          {windows([28, 78], [74])}
+          <rect x="50" y="84" width="20" height="26" rx="3" fill={INK} />
+        </g>
+      )}
+    </svg>
+  )
 }

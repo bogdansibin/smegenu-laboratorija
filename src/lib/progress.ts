@@ -36,6 +36,8 @@ export function completeMission(gameId: string, missionId: string): boolean {
   return true
 }
 
+export const getProgress = () => state
+
 export function resetProgress() {
   save({})
 }
