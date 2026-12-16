@@ -15,7 +15,7 @@ export default function TeacherPage() {
             Į DI miestą
           </Link>
           <h1>Mokytojams</h1>
-          <p>Kiekvienam žaidimui yra 45 minučių pamokos planas ir klausimai diskusijai.</p>
+          <p>Kiekvienam iš {GAMES.length} žaidimų yra 45 minučių pamokos planas ir klausimai diskusijai.</p>
         </div>
 
         <section className="teacher-intro">
@@ -37,6 +37,10 @@ export default function TeacherPage() {
                 </li>
               ))}
             </ol>
+            <p className="hint">
+              Prie pamokų tinka <Link to="/skaitykla">Skaitykla</Link>: šeši trumpi straipsniai su viktorinomis (pvz., namų darbams) ir <Link to="/zodynas">žodynėlis</Link>. Straipsnis „Protingai ir
+              saugiai su DI“ tinka klasės valandėlei.
+            </p>
             <p className="hint">Jei laiko tik vienai pamokai, rinkitės „Vaisių rūšiuoklę“ ir „Šališką robotą“: pirmas parodo, kaip DI mokosi, antras – kodėl duomenys svarbūs.</p>
           </div>
         </section>

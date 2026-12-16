@@ -3,15 +3,18 @@ import { Link, NavLink } from 'react-router-dom'
 import { GAMES } from '../games/registry'
 import { useProgress, type Progress } from '../lib/progress'
 import { Star } from './Art'
+import { ARTICLE_META, READING_ID } from '../reading/meta'
 
 export function countStars(progress: Progress) {
-  return GAMES.reduce((n, g) => n + (progress[g.id]?.filter((m) => g.missions.some((x) => x.id === m)).length ?? 0), 0)
+  const games = GAMES.reduce((n, g) => n + (progress[g.id]?.filter((m) => g.missions.some((x) => x.id === m)).length ?? 0), 0)
+  return games + (progress[READING_ID]?.filter((id) => ARTICLE_META.some((a) => a.id === id)).length ?? 0)
 }
+
+export const TOTAL_STARS = GAMES.reduce((n, g) => n + g.missions.length, 0) + ARTICLE_META.length
 
 export function useStarCount() {
   const progress = useProgress()
-  const total = GAMES.reduce((n, g) => n + g.missions.length, 0)
-  return { got: countStars(progress), total }
+  return { got: countStars(progress), total: TOTAL_STARS }
 }
 
 const CLASS_KEY = 'smegenu-laboratorija:class-mode'
@@ -50,6 +53,7 @@ export default function Header() {
         Smegenų laboratorija
       </Link>
       <nav className="nav">
+        <NavLink to="/skaitykla">Skaitykla</NavLink>
         <NavLink to="/robotas">Mano robotas</NavLink>
         <NavLink to="/mokytojams">Mokytojams</NavLink>
         <button className={`nav-toggle${classMode ? ' on' : ''}`} aria-pressed={classMode} onClick={toggleClass}>

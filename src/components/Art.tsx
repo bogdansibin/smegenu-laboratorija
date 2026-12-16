@@ -253,14 +253,39 @@ export function Cover({ id }: { id: string }) {
 }
 
 /** A building on the city map. `kind` picks the shape, `color` the roof and trim. */
-export function Building({ kind, color, size = 120 }: { kind: number; color: string; size?: number }) {
+export function Building({ kind, color, size = 120, special }: { kind: number; color: string; size?: number; special?: 'library' | 'workshop' }) {
   const line = { stroke: INK, strokeWidth: 4, strokeLinejoin: 'round' as const }
   const windows = (xs: number[], ys: number[]) =>
     xs.flatMap((x) => ys.map((y) => <rect key={`${x}-${y}`} x={x} y={y} width="14" height="14" rx="3" fill="#bfe6ff" {...line} strokeWidth={3} />))
   return (
     <svg width={size} height={size} viewBox="0 0 120 120" aria-hidden="true" className="bld-art">
       <ellipse cx="60" cy="112" rx="48" ry="6" fill={INK} opacity=".18" />
-      {kind % 4 === 0 && (
+      {special === 'library' && (
+        <g>
+          <rect x="14" y="52" width="92" height="58" fill="#fff" {...line} />
+          <path d="M8 54L60 22l52 32z" fill={color} {...line} />
+          {[26, 46, 66, 86].map((x) => (
+            <rect key={x} x={x - 4} y="60" width="8" height="40" fill="#e4e0f5" stroke={INK} strokeWidth="3" />
+          ))}
+          <path d="M42 40h36l-4 6h-28z" fill="#fff" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+          <rect x="8" y="104" width="104" height="8" rx="2" fill={color} {...line} strokeWidth={3} />
+        </g>
+      )}
+      {special === 'workshop' && (
+        <g>
+          <rect x="16" y="48" width="88" height="62" fill="#fff" {...line} />
+          <path d="M16 50l22-18v18l22-18v18l22-18v18l22-18v18z" fill={color} {...line} />
+          <rect x="34" y="70" width="52" height="40" rx="4" fill="#c9c3d9" {...line} />
+          {[78, 86, 94, 102].map((y) => (
+            <line key={y} x1="36" x2="84" y1={y} y2={y} stroke={INK} strokeWidth="2" />
+          ))}
+          <g transform="translate(92 22) rotate(30)">
+            <circle r="11" fill="#ffcc1a" stroke={INK} strokeWidth="3" />
+            <circle r="4" fill="#fff" stroke={INK} strokeWidth="2" />
+          </g>
+        </g>
+      )}
+      {!special && kind % 4 === 0 && (
         <g>
           <rect x="20" y="50" width="80" height="60" fill="#fff" {...line} />
           <path d="M12 54L60 16l48 38z" fill={color} {...line} />
@@ -268,7 +293,7 @@ export function Building({ kind, color, size = 120 }: { kind: number; color: str
           <rect x="50" y="80" width="20" height="30" rx="3" fill={INK} />
         </g>
       )}
-      {kind % 4 === 1 && (
+      {!special && kind % 4 === 1 && (
         <g>
           <rect x="38" y="34" width="44" height="76" fill="#fff" {...line} />
           <path d="M34 36a26 26 0 0 1 52 0z" fill={color} {...line} />
@@ -277,7 +302,7 @@ export function Building({ kind, color, size = 120 }: { kind: number; color: str
           <rect x="52" y="88" width="16" height="22" rx="3" fill={INK} />
         </g>
       )}
-      {kind % 4 === 2 && (
+      {!special && kind % 4 === 2 && (
         <g>
           <rect x="82" y="20" width="14" height="40" fill={color} {...line} />
           <rect x="14" y="56" width="92" height="54" fill="#fff" {...line} />
@@ -286,7 +311,7 @@ export function Building({ kind, color, size = 120 }: { kind: number; color: str
           <rect x="50" y="90" width="20" height="20" rx="3" fill={INK} />
         </g>
       )}
-      {kind % 4 === 3 && (
+      {!special && kind % 4 === 3 && (
         <g>
           <rect x="18" y="62" width="84" height="48" fill="#fff" {...line} />
           <path d="M18 64a42 42 0 0 1 84 0z" fill={color} {...line} />

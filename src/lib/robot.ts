@@ -19,9 +19,9 @@ export const PARTS = [
       { value: '#2b4cff', name: 'Mėlyna', stars: 0 },
       { value: '#19c48a', name: 'Mėtinė', stars: 2 },
       { value: '#ff4d3d', name: 'Pomidorinė', stars: 5 },
-      { value: '#ffcc1a', name: 'Saulės', stars: 8 },
-      { value: '#ff7ab6', name: 'Rožinė', stars: 12 },
-      { value: '#9b7bff', name: 'Violetinė', stars: 16 },
+      { value: '#ffcc1a', name: 'Saulės', stars: 9 },
+      { value: '#ff7ab6', name: 'Rožinė', stars: 14 },
+      { value: '#9b7bff', name: 'Violetinė', stars: 20 },
     ],
   } as PartGroup<'color'>,
   {
@@ -30,8 +30,8 @@ export const PARTS = [
     options: [
       { value: 'kamuoliukas', name: 'Kamuoliukas', stars: 0 },
       { value: 'dviguba', name: 'Dviguba', stars: 3 },
-      { value: 'sirdis', name: 'Širdelė', stars: 10 },
-      { value: 'zvaigzde', name: 'Žvaigždė', stars: 22 },
+      { value: 'sirdis', name: 'Širdelė', stars: 12 },
+      { value: 'zvaigzde', name: 'Žvaigždė', stars: 28 },
     ],
   } as PartGroup<'antenna'>,
   {
@@ -40,8 +40,8 @@ export const PARTS = [
     options: [
       { value: 'apvalios', name: 'Apvalios', stars: 0 },
       { value: 'laimingos', name: 'Laimingos', stars: 4 },
-      { value: 'vizorius', name: 'Vizorius', stars: 14 },
-      { value: 'zvaigzdes', name: 'Žvaigždutės', stars: 26 },
+      { value: 'vizorius', name: 'Vizorius', stars: 17 },
+      { value: 'zvaigzdes', name: 'Žvaigždutės', stars: 34 },
     ],
   } as PartGroup<'eyes'>,
   {
@@ -49,9 +49,9 @@ export const PARTS = [
     title: 'Priedas',
     options: [
       { value: 'nieko', name: 'Be priedo', stars: 0 },
-      { value: 'peteliske', name: 'Peteliškė', stars: 6 },
-      { value: 'ausines', name: 'Ausinės', stars: 13 },
-      { value: 'karuna', name: 'Karūna', stars: 30 },
+      { value: 'peteliske', name: 'Peteliškė', stars: 7 },
+      { value: 'ausines', name: 'Ausinės', stars: 16 },
+      { value: 'karuna', name: 'Karūna', stars: 40 },
     ],
   } as PartGroup<'extra'>,
   {
@@ -59,8 +59,8 @@ export const PARTS = [
     title: 'Kojos',
     options: [
       { value: 'kojos', name: 'Kojos', stars: 0 },
-      { value: 'ratai', name: 'Ratai', stars: 9 },
-      { value: 'raketa', name: 'Raketa', stars: 19 },
+      { value: 'ratai', name: 'Ratai', stars: 10 },
+      { value: 'raketa', name: 'Raketa', stars: 24 },
     ],
   } as PartGroup<'legs'>,
 ] as const

@@ -2,22 +2,32 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Header, { useStarCount } from './components/Header'
 import { Building, Robot, Star } from './components/Art'
+import LiveNet from './components/LiveNet'
+import { Booklet } from './ReadingPage'
+import { ARTICLE_META, READING_ID } from './reading/meta'
 import { CATEGORIES, GAMES, type Category } from './games/registry'
 import { resetProgress, useProgress } from './lib/progress'
 import { plural } from './lib/lt'
 
-/** Colour fields of the four districts, in map units (1000 × 760). */
+/** Colour fields of the four districts, in map units (1000 × 980). */
 const DISTRICTS: { id: Category; d: string; fill: string; label: { x: number; y: number } }[] = [
-  { id: 'examples', d: 'M0 0H1000V270H0z', fill: '#ffe0d6', label: { x: 2, y: 2 } },
-  { id: 'reward', d: 'M0 270H680V532H0z', fill: '#d8f5e6', label: { x: 2, y: 37 } },
-  { id: 'groups', d: 'M680 270H1000V532H680z', fill: '#d6f3f8', label: { x: 70, y: 62 } },
-  { id: 'language', d: 'M0 532H1000V760H0z', fill: '#e5e0ff', label: { x: 2, y: 72 } },
+  { id: 'examples', d: 'M0 0H1000V485H750V240H0z', fill: '#ffe0d6', label: { x: 2, y: 1.6 } },
+  { id: 'reward', d: 'M0 240H260V485H500V730H0z', fill: '#d8f5e6', label: { x: 2, y: 26 } },
+  { id: 'groups', d: 'M260 240H750V485H260z', fill: '#d6f3f8', label: { x: 28, y: 26 } },
+  { id: 'language', d: 'M500 485H1000V980H0V730H500z', fill: '#e5e0ff', label: { x: 51, y: 50.5 } },
 ]
 
 const MW = 1000
-const MH = 760
+const MH = 980
 
-const ROAD = GAMES.map((g) => [(g.spot.x / 100) * MW, (g.spot.y / 100) * MH + 44])
+/** Every stop on the road: the games, then the reading room and the robot workshop. */
+const STOPS = [
+  ...GAMES.map((g, i) => ({ key: g.id, to: `/zaidimas/${g.id}`, title: g.title, tagline: g.tagline, color: g.color, spot: g.spot, kind: i, special: undefined, game: g })),
+  { key: 'skaitykla', to: '/skaitykla', title: 'Skaitykla', tagline: 'Straipsniai ir viktorinos apie DI.', color: '#19c48a', spot: { x: 45, y: 86 }, kind: 0, special: 'library' as const, game: undefined },
+  { key: 'dirbtuves', to: '/robotas', title: 'Robotų dirbtuvės', tagline: 'Pasidaryk savo Robį iš atrakintų detalių.', color: '#ffcc1a', spot: { x: 20, y: 86 }, kind: 0, special: 'workshop' as const, game: undefined },
+]
+
+const ROAD = STOPS.map((g) => [(g.spot.x / 100) * MW, (g.spot.y / 100) * MH + 44])
 
 /** Each road piece as a cubic curve: start, two handles, end. */
 const SEGMENTS = ROAD.slice(1).map(([x1, y1], i) => {
@@ -36,12 +46,12 @@ const TREES = (() => {
       const u = 1 - t
       road.push([u ** 3 * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t ** 3 * x3, u ** 3 * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t ** 3 * y3])
     }
-  const blds = GAMES.map((g) => [(g.spot.x / 100) * MW, (g.spot.y / 100) * MH])
+  const blds = STOPS.map((g) => [(g.spot.x / 100) * MW, (g.spot.y / 100) * MH])
   const labels = DISTRICTS.map((d) => [(d.label.x / 100) * MW + 110, (d.label.y / 100) * MH + 30])
   let seed = 3
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const out: number[][] = []
-  for (let i = 0; i < 400 && out.length < 22; i++) {
+  for (let i = 0; i < 600 && out.length < 26; i++) {
     const p = [30 + rnd() * (MW - 60), 30 + rnd() * (MH - 50)]
     const far = (list: number[][], r: number) => list.every(([x, y]) => Math.hypot(x - p[0], y - p[1]) > r)
     if (far(road, 52) && far(blds, 120) && far(labels, 130) && far(out, 70)) out.push(p)
@@ -66,21 +76,31 @@ export default function Home() {
     <>
       <div className="hero">
         <Header />
-        <div className="hero-body">
-          <Link to="/robotas" className="hero-robot" aria-label="Keisti savo robotą">
-            <Robot size={170} wave />
-          </Link>
-          <div className="bubble">
-            <p>{greeting}</p>
-            <div className="row">
-              <Link className="btn btn-big btn-go" to={`/zaidimas/${next.id}`}>
-                {got === 0 ? 'Pradėti žaisti' : `Žaisti „${next.title}“`}
-              </Link>
-              <Link className="btn btn-big" to="/robotas">
-                Mano robotas
-              </Link>
+        <div className="hero-grid">
+          <div className="hero-body">
+            <Link to="/robotas" className="hero-robot" aria-label="Keisti savo robotą">
+              <Robot size={150} wave />
+            </Link>
+            <div className="bubble">
+              <p>{greeting}</p>
+              <div className="progress" aria-hidden="true">
+                <i style={{ width: `${(got / total) * 100}%` }} />
+              </div>
+              <div className="row">
+                <Link className="btn btn-big btn-go" to={`/zaidimas/${next.id}`}>
+                  {got === 0 ? 'Pradėti žaisti' : `Žaisti „${next.title}“`}
+                </Link>
+                <Link className="btn btn-big" to="/skaitykla">
+                  Skaitykla
+                </Link>
+              </div>
             </div>
           </div>
+          <section className="net-card" aria-labelledby="net-h">
+            <h2 id="net-h">Paspausk savybes kairėje</h2>
+            <p>Tai tikras, jau išmokytas neuroninis tinklas. Įjunk ar išjunk savybes ir stebėk, kaip signalas bėga per sluoksnius iki atsakymo.</p>
+            <LiveNet />
+          </section>
         </div>
       </div>
 
@@ -107,30 +127,60 @@ export default function Home() {
             </span>
           ))}
           <div className="blds">
-            {GAMES.map((g, i) => {
-              const done = progress[g.id]?.length ?? 0
+            {STOPS.map((st) => {
+              const g = st.game
+              const max = g ? g.missions.length : st.special === 'library' ? ARTICLE_META.length : 0
+              const done = g ? (progress[g.id]?.length ?? 0) : st.special === 'library' ? (progress[READING_ID]?.length ?? 0) : 0
               const isNext = g === next && got < total
               return (
                 <Link
-                  key={g.id}
-                  to={`/zaidimas/${g.id}`}
-                  className={`bld${isNext ? ' bld-next' : ''}${done === g.missions.length ? ' bld-done' : ''}`}
-                  style={{ left: `${g.spot.x}%`, top: `${g.spot.y}%`, ['--c' as string]: g.color }}
+                  key={st.key}
+                  to={st.to}
+                  className={`bld${isNext ? ' bld-next' : ''}${max && done >= max ? ' bld-done' : ''}${st.special ? ' bld-special' : ''}`}
+                  style={{ left: `${st.spot.x}%`, top: `${st.spot.y}%`, ['--c' as string]: st.color }}
                 >
                   {isNext && <span className="bld-here">Čia!</span>}
-                  <Building kind={i} color={g.color} />
-                  <span className="bld-name">{g.title}</span>
-                  <span className="bld-tag">{g.tagline}</span>
-                  <span className="stars" aria-label={`Žvaigždutės: ${done} iš ${g.missions.length}`}>
-                    {g.missions.map((m, k) => (
-                      <Star key={m.id} on={k < done} size={18} />
-                    ))}
-                  </span>
+                  <Building kind={st.kind} color={st.color} special={st.special} />
+                  <span className="bld-name">{st.title}</span>
+                  <span className="bld-tag">{st.tagline}</span>
+                  {g ? (
+                    <span className="stars" aria-label={`Žvaigždutės: ${done} iš ${max}`}>
+                      {g.missions.map((m, k) => (
+                        <Star key={m.id} on={k < done} size={18} />
+                      ))}
+                    </span>
+                  ) : st.special === 'library' ? (
+                    <span className="stars bld-count" aria-label={`Perskaityta: ${done} iš ${max}`}>
+                      <Star on={done > 0} size={18} /> {done} / {max}
+                    </span>
+                  ) : null}
                 </Link>
               )
             })}
           </div>
         </div>
+
+        <section className="read-teaser" aria-labelledby="read-h">
+          <div className="read-teaser-text">
+            <h2 id="read-h">Skaitykla</h2>
+            <p>Šeši trumpi straipsniai: kas yra DI, kaip mokosi tinklai, kaip veikia pokalbių robotai, DI istorija ir kaip juo naudotis saugiai. Po kiekvieno – trys klausimai ir žvaigždutė.</p>
+            <div className="row">
+              <Link className="btn btn-big btn-go" to="/skaitykla">
+                Eiti į skaityklą
+              </Link>
+              <Link className="btn btn-big" to="/zodynas">
+                Žodynėlis
+              </Link>
+            </div>
+          </div>
+          <div className="read-teaser-books">
+            {ARTICLE_META.map((a) => (
+              <Link key={a.id} to={`/skaitykla/${a.id}`} aria-label={a.title} className="book-link">
+                <Booklet color={a.color} title={a.title} minutes={a.minutes} />
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <section className="ways">
           {CATEGORIES.map((c) => (

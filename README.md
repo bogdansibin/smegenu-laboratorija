@@ -11,19 +11,25 @@ Puslapis: https://bogdansibin.github.io/smegenu-laboratorija/
 | Vaisių rūšiuoklė | Neuroninis tinklas (2-6-6-1) mokosi atskirti dvi klases |
 | Neurono sprendimas | Vienas neuronas: svoriai, poslinkis, slenkstis |
 | Piešinių robotas | Vienas neuronas su 196 svoriais atpažįsta piešinius |
+| Kaip DI mato | Konvoliucijos filtrai: kaip randami kraštai ir linijos |
 | Pelė labirinte | Mokymasis iš atlygio (Q-learning) |
 | Šališkas robotas | Šališki mokymo duomenys ir kaip juos ištaisyti |
 | 20 klausimų | Sprendimų medis: Robis spėja, vaikas kuria savo medį |
 | Spalvų grupės | Mokymasis be atsakymų (k-means grupavimas) |
+| Žodžių žemėlapis | Žodžių vektoriai, artumas ir analogijos |
 | Raketų evoliucija | Genetinis algoritmas: atranka, genų maišymas, mutacijos |
+| Rūke ant kalno | Gradientinis nusileidimas ir mokymosi greitis |
 | Akmuo, žirklės, popierius | Įpročių spėjimas iš istorijos |
 | Kitas žodis | Kalbos modelio idėja: kito žodžio spėjimas (bigramos) |
+| Rekomendacijų robotas | Bendradarbiavimo filtravimas ir informacijos burbulas |
 
-Kiekviename žaidime yra 3 užduotys (žvaigždutės). Už žvaigždutes atrakinamos roboto detalės.
+Kiekviename žaidime yra 3 užduotys (žvaigždutės), o už kiekvieną perskaitytą straipsnį su viktorina – dar viena. Už žvaigždutes atrakinamos roboto detalės.
 
 Kiti puslapiai:
 
-- **DI miestas** – pradinis puslapis, žaidimai kaip pastatai žemėlapyje
+- **DI miestas** – pradinis puslapis su gyvu neuroniniu tinklu, žaidimai kaip pastatai žemėlapyje
+- **Skaitykla** (`#/skaitykla`) – 6 straipsniai su viktorinomis
+- **Žodynėlis** (`#/zodynas`) – DI sąvokos su paieška
 - **Mano robotas** (`#/robotas`) – roboto kūrimas iš atrakintų detalių
 - **Mokytojams** (`#/mokytojams`) – 45 min. pamokų planai ir klausimai diskusijai
 - **Pažymėjimas** (`#/pazymejimas`) – spausdinamas pažymėjimas
