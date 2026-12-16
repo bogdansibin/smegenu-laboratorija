@@ -33,6 +33,7 @@ export function completeMission(gameId: string, missionId: string): boolean {
   const done = state[gameId] ?? []
   if (done.includes(missionId)) return false
   save({ ...state, [gameId]: [...done, missionId] })
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('sl:star'))
   return true
 }
 

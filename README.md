@@ -23,11 +23,12 @@ Puslapis: https://bogdansibin.github.io/smegenu-laboratorija/
 | Kitas žodis | Kalbos modelio idėja: kito žodžio spėjimas (bigramos) |
 | Rekomendacijų robotas | Bendradarbiavimo filtravimas ir informacijos burbulas |
 
-Kiekviename žaidime yra 3 užduotys (žvaigždutės), o už kiekvieną perskaitytą straipsnį su viktorina – dar viena. Už žvaigždutes atrakinamos roboto detalės.
+Kiekviename žaidime yra 3 užduotys (žvaigždutės), už kiekvieną perskaitytą straipsnį su viktorina – dar viena, o už kiekvieną žinių testą, išspręstą bent 8 iš 10 – dar viena (iš viso 53). Už žvaigždutes atrakinamos roboto detalės.
 
 Kiti puslapiai:
 
 - **DI miestas** – pradinis puslapis su gyvu neuroniniu tinklu, žaidimai kaip pastatai žemėlapyje
+- **Žinių testai** (`#/testai`) – 5 testai po 10 klausimų su paaiškinimais, medaliais ir „Didžiuoju iššūkiu“ (15 atsitiktinių klausimų)
 - **Skaitykla** (`#/skaitykla`) – 6 straipsniai su viktorinomis
 - **Žodynėlis** (`#/zodynas`) – DI sąvokos su paieška
 - **Mano robotas** (`#/robotas`) – roboto kūrimas iš atrakintų detalių
@@ -53,6 +54,8 @@ Struktūra:
 - `src/lib/ml/` – DI logika be React (tinklas, neuronas, Q-learning, žodžių modelis, AŽP spėjimas) ir jos testai
 - `src/games/` – žaidimai; naujas žaidimas registruojamas `registry.ts`
 - `src/lib/progress.ts` – žvaigždučių saugojimas
+- `src/lib/sound.ts` – garsai (sukuriami naršyklėje, be garso failų; išjungiami viršuje)
+- `src/quiz/` – žinių testų klausimai ir logika
 
 ## Naujas žaidimas
 

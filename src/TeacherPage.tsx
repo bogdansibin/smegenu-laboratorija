@@ -38,7 +38,7 @@ export default function TeacherPage() {
               ))}
             </ol>
             <p className="hint">
-              Prie pamokų tinka <Link to="/skaitykla">Skaitykla</Link>: šeši trumpi straipsniai su viktorinomis (pvz., namų darbams) ir <Link to="/zodynas">žodynėlis</Link>. Straipsnis „Protingai ir
+              Pamokos pabaigai tinka <Link to="/testai">žinių testai</Link>: dešimt klausimų su paaiškinimais, juos galima spręsti visa klase klasės ekrano režimu. Garsus galima išjungti garsiakalbio mygtuku viršuje. Prie pamokų tinka ir <Link to="/skaitykla">Skaitykla</Link>: šeši trumpi straipsniai su viktorinomis (pvz., namų darbams) ir <Link to="/zodynas">žodynėlis</Link>. Straipsnis „Protingai ir
               saugiai su DI“ tinka klasės valandėlei.
             </p>
             <p className="hint">Jei laiko tik vienai pamokai, rinkitės „Vaisių rūšiuoklę“ ir „Šališką robotą“: pirmas parodo, kaip DI mokosi, antras – kodėl duomenys svarbūs.</p>

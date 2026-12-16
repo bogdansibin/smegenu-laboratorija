@@ -73,6 +73,7 @@ export function Robot({ size = 160, wave = false, look: given }: { size?: number
       <rect x="32" y="34" width="136" height="104" rx="34" fill={body} stroke={INK} strokeWidth="6" />
       <rect x="50" y="52" width="100" height="66" rx="22" fill="#e9f0ff" {...line} />
 
+      <g className="robot-eyes">
       {look.eyes === 'apvalios' && (
         <g>
           <circle cx="78" cy="82" r="10" fill={INK} />
@@ -95,6 +96,7 @@ export function Robot({ size = 160, wave = false, look: given }: { size?: number
           <path d={starPath(122, 82, 13)} fill="#ffcc1a" stroke={INK} strokeWidth="3.5" />
         </g>
       )}
+      </g>
       <path d="M84 102q16 12 32 0" stroke={INK} strokeWidth="5" fill="none" strokeLinecap="round" />
       <circle cx="62" cy="104" r="6" fill="#ff7ab6" opacity=".8" />
       <circle cx="138" cy="104" r="6" fill="#ff7ab6" opacity=".8" />
@@ -243,7 +245,7 @@ export function Cover({ id }: { id: string }) {
           ))}
           <rect x="100" y="60" width="54" height="14" rx="7" fill="#ffcc1a" stroke={INK} strokeWidth="3" />
           <path d="M120 100h96a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-96a12 12 0 0 1-12-12v-18a12 12 0 0 1 12-12z" fill="#ffcc1a" stroke={INK} strokeWidth="4" />
-          <text x="168" y="128" textAnchor="middle" fontFamily="Baloo 2, sans-serif" fontWeight="800" fontSize="20" fill={INK}>…?</text>
+          <text x="168" y="128" textAnchor="middle" fontFamily="Fredoka, sans-serif" fontWeight="800" fontSize="20" fill={INK}>…?</text>
         </>,
         '#ffa6cf',
       )
@@ -253,7 +255,7 @@ export function Cover({ id }: { id: string }) {
 }
 
 /** A building on the city map. `kind` picks the shape, `color` the roof and trim. */
-export function Building({ kind, color, size = 120, special }: { kind: number; color: string; size?: number; special?: 'library' | 'workshop' }) {
+export function Building({ kind, color, size = 120, special }: { kind: number; color: string; size?: number; special?: 'library' | 'workshop' | 'tower' }) {
   const line = { stroke: INK, strokeWidth: 4, strokeLinejoin: 'round' as const }
   const windows = (xs: number[], ys: number[]) =>
     xs.flatMap((x) => ys.map((y) => <rect key={`${x}-${y}`} x={x} y={y} width="14" height="14" rx="3" fill="#bfe6ff" {...line} strokeWidth={3} />))
@@ -269,6 +271,21 @@ export function Building({ kind, color, size = 120, special }: { kind: number; c
           ))}
           <path d="M42 40h36l-4 6h-28z" fill="#fff" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
           <rect x="8" y="104" width="104" height="8" rx="2" fill={color} {...line} strokeWidth={3} />
+        </g>
+      )}
+      {special === 'tower' && (
+        <g>
+          <rect x="38" y="40" width="44" height="70" fill="#fff" {...line} />
+          <rect x="22" y="80" width="76" height="30" fill="#fff" {...line} />
+          <path d="M32 42l28-26 28 26z" fill={color} {...line} />
+          <line x1="60" y1="16" x2="60" y2="2" stroke={INK} strokeWidth="3" />
+          <path className="tower-flag" d="M60 3h18l-5 5 5 5h-18z" fill="#ffd23f" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+          <circle cx="60" cy="58" r="11" fill="#ffd23f" stroke={INK} strokeWidth="3" />
+          <text x="60" y="64" textAnchor="middle" fontFamily="Fredoka, sans-serif" fontWeight="700" fontSize="17" fill={INK}>?</text>
+          <rect x="52" y="88" width="16" height="22" rx="8" fill={color} stroke={INK} strokeWidth="3" />
+          {[30, 82].map((x) => (
+            <rect key={x} x={x - 4} y="88" width="12" height="12" rx="3" fill="#bfe6ff" stroke={INK} strokeWidth="3" />
+          ))}
         </g>
       )}
       {special === 'workshop' && (

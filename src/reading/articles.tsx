@@ -32,7 +32,7 @@ function RulesVsLearning() {
   return (
     <figure className="fig">
       <svg viewBox="0 0 640 210" role="img" aria-label="Paprasta programa gauna taisykles iš žmogaus, o mokanti programa taisykles randa iš pavyzdžių">
-        <g fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="15" fill={INK}>
+        <g fontFamily="Lexend, sans-serif" fontWeight="800" fontSize="15" fill={INK}>
           <rect x="10" y="20" width="140" height="60" rx="12" fill="#fff" stroke={INK} strokeWidth="3" />
           <text x="80" y="47" textAnchor="middle">Taisyklės</text>
           <text x="80" y="66" textAnchor="middle" fontWeight="600" fontSize="13">parašo žmogus</text>
@@ -81,7 +81,7 @@ function Network() {
         {layers.map((n, l) =>
           Array.from({ length: n }, (_, i) => <circle key={`${l}${i}`} cx={x(l)} cy={y(l, i)} r="16" fill={l === 0 ? '#ffcc1a' : l === 3 ? '#5fe0b2' : '#fff'} stroke={INK} strokeWidth="3" />),
         )}
-        <g fontFamily="Nunito, sans-serif" fontWeight="800" fontSize="14" fill={INK} textAnchor="middle">
+        <g fontFamily="Lexend, sans-serif" fontWeight="800" fontSize="14" fill={INK} textAnchor="middle">
           <text x={x(0)} y="222">Įėjimai</text>
           <text x={(x(1) + x(2)) / 2} y="222">Paslėpti sluoksniai</text>
           <text x={x(3)} y="222">Atsakymas</text>

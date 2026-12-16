@@ -119,7 +119,7 @@ export default function FruitSorter({ mission }: GameProps) {
       if (roundsRef.current) roundsRef.current.textContent = rounds.toLocaleString('lt-LT')
       if (!points.length) {
         ctx.fillStyle = '#1a1640'
-        ctx.font = `800 ${18 * dpr}px Nunito, sans-serif`
+        ctx.font = `800 ${18 * dpr}px Lexend, sans-serif`
         ctx.textAlign = 'center'
         ctx.fillText('Spausk čia ir dėk vaisius', w / 2, h / 2)
       }

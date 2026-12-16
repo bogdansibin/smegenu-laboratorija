@@ -343,7 +343,7 @@ export const GAMES: Game[] = [
     ],
     learn: 'Robis ieško klasiokų, kurių nuomonė sutampa su tavo, ir siūlo tai, kas patiko jiems. Jei mėgsti tik vieną dalyką, gauni vis daugiau to paties: tai vadinama burbulu.',
     realWorld: 'Vaizdo įrašų, muzikos ir parduotuvių programėlės taip parenka, ką tau parodyti. Todėl verta kartais pačiam paieškoti kažko naujo.',
-    spot: { x: 70, y: 86 },
+    spot: { x: 82, y: 86 },
     lesson: {
       goal: 'Suprasti, kaip veikia rekomendacijų sistemos ir kodėl susidaro informacijos burbulai.',
       plan: ['5 min. Kas jums siūlo, ką žiūrėti? Kodėl programėlė žino, kas jums patinka?', '15 min. Mokiniai vertina filmukus ir stebi, kaip keičiasi pasiūlymai ir panašiausi klasiokai.', '15 min. Užduotis: sąmoningai sukurkite burbulą, tada jį „sulaužykite“ įvairovės jungikliu.', '10 min. Aptarimas: kuo pavojingi burbulai naujienose ir socialiniuose tinkluose?'],

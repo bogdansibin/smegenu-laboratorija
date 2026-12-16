@@ -96,7 +96,7 @@ export default function RocketEvolution({ mission }: GameProps) {
         g.restore()
       })
       g.fillStyle = '#fff'
-      g.font = '800 18px Nunito, sans-serif'
+      g.font = '800 18px Lexend, sans-serif'
       g.fillText(`${s.gen} karta`, 14, H - 14)
     }
 

@@ -58,7 +58,7 @@ export default function LiveNet() {
                       y1={ny(l, a)}
                       x2={nx(l + 1)}
                       y2={ny(l + 1, b)}
-                      stroke="#ffcc1a"
+                      stroke="#ffd23f"
                       strokeWidth="3"
                       strokeLinecap="round"
                       pathLength={100}
@@ -87,7 +87,7 @@ export default function LiveNet() {
                 onClick={isIn ? () => toggle(i) : undefined}
                 onKeyDown={isIn ? (ev) => (ev.key === 'Enter' || ev.key === ' ') && (ev.preventDefault(), toggle(i)) : undefined}
               >
-                <circle r={isIn || isOut ? 17 : 11} fill={isOut ? (i === best ? '#19c48a' : '#1d2fa8') : `rgb(${43 + a * 212}, ${76 + a * 128}, ${255 - a * 229})`} stroke="#fff" strokeWidth={isIn || i === best ? 3.5 : 2} />
+                <circle r={isIn || isOut ? 17 : 11} fill={isOut ? (i === best ? '#22d39a' : '#2a1f8f') : `rgb(${106 + a * 149}, ${76 + a * 134}, ${255 - a * 192})`} stroke="#fff" strokeWidth={isIn || i === best ? 3.5 : 2} />
                 {isIn && (
                   <text x="-26" y="6" textAnchor="end" className="net-label">
                     {INPUTS[i]}

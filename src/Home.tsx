@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom'
 import Header, { useStarCount } from './components/Header'
 import { Building, Robot, Star } from './components/Art'
 import LiveNet from './components/LiveNet'
+import NeuralSky from './components/NeuralSky'
+import { Medal } from './components/Medal'
+import { TEST_META, TESTS_ID, loadBest, medalFor } from './quiz/meta'
 import { Booklet } from './ReadingPage'
 import { ARTICLE_META, READING_ID } from './reading/meta'
 import { CATEGORIES, GAMES, type Category } from './games/registry'
@@ -23,8 +26,9 @@ const MH = 980
 /** Every stop on the road: the games, then the reading room and the robot workshop. */
 const STOPS = [
   ...GAMES.map((g, i) => ({ key: g.id, to: `/zaidimas/${g.id}`, title: g.title, tagline: g.tagline, color: g.color, spot: g.spot, kind: i, special: undefined, game: g })),
-  { key: 'skaitykla', to: '/skaitykla', title: 'Skaitykla', tagline: 'Straipsniai ir viktorinos apie DI.', color: '#19c48a', spot: { x: 45, y: 86 }, kind: 0, special: 'library' as const, game: undefined },
-  { key: 'dirbtuves', to: '/robotas', title: 'Robotų dirbtuvės', tagline: 'Pasidaryk savo Robį iš atrakintų detalių.', color: '#ffcc1a', spot: { x: 20, y: 86 }, kind: 0, special: 'workshop' as const, game: undefined },
+  { key: 'testai', to: '/testai', title: 'Žinių bokštas', tagline: 'Penki testai ir didysis iššūkis.', color: '#ff5d73', spot: { x: 60, y: 86 }, kind: 0, special: 'tower' as const, game: undefined },
+  { key: 'skaitykla', to: '/skaitykla', title: 'Skaitykla', tagline: 'Straipsniai ir viktorinos apie DI.', color: '#22d39a', spot: { x: 38, y: 86 }, kind: 0, special: 'library' as const, game: undefined },
+  { key: 'dirbtuves', to: '/robotas', title: 'Robotų dirbtuvės', tagline: 'Pasidaryk savo Robį iš atrakintų detalių.', color: '#ffd23f', spot: { x: 16, y: 86 }, kind: 0, special: 'workshop' as const, game: undefined },
 ]
 
 const ROAD = STOPS.map((g) => [(g.spot.x / 100) * MW, (g.spot.y / 100) * MH + 44])
@@ -63,6 +67,7 @@ export default function Home() {
   const progress = useProgress()
   const { got, total } = useStarCount()
   const [confirmReset, setConfirmReset] = useState(false)
+  const best = loadBest()
   const next = GAMES.find((g) => (progress[g.id]?.length ?? 0) < g.missions.length) ?? GAMES[0]
 
   const greeting =
@@ -74,7 +79,8 @@ export default function Home() {
 
   return (
     <>
-      <div className="hero">
+      <div className="hero hero-home">
+        <NeuralSky />
         <Header />
         <div className="hero-grid">
           <div className="hero-body">
@@ -111,13 +117,27 @@ export default function Home() {
             {DISTRICTS.map((d) => (
               <path key={d.id} d={d.d} fill={d.fill} />
             ))}
-            <path d={ROAD_D} stroke="#1a1640" strokeWidth="44" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={ROAD_D} stroke="#1b1846" strokeWidth="44" fill="none" strokeLinecap="round" strokeLinejoin="round" />
             <path d={ROAD_D} stroke="#f4efe2" strokeWidth="34" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={ROAD_D} stroke="#ffcc1a" strokeWidth="4" fill="none" strokeDasharray="14 16" />
+            <path d={ROAD_D} stroke="#ffd23f" strokeWidth="4" fill="none" strokeDasharray="14 16" />
             {TREES.map(([x, y], i) => (
               <g key={i} transform={`translate(${x} ${y})`}>
                 <rect x="-4" y="0" width="8" height="18" fill="#8a5a3c" />
                 <circle cx="0" cy="-6" r={16 + (i % 3) * 4} fill={i % 2 ? '#3fb36b' : '#2e9a58'} stroke="#1a1640" strokeWidth="3" />
+              </g>
+            ))}
+          </svg>
+          <svg className="city-clouds" viewBox={`0 0 ${MW} ${MH}`} aria-hidden="true">
+            {[
+              [120, 150, 1],
+              [620, 90, 0.8],
+              [380, 560, 1.1],
+              [820, 700, 0.9],
+            ].map(([x, y, k], i) => (
+              <g key={i} className="cloud" style={{ animationDelay: `${-i * 9}s`, animationDuration: `${38 + i * 7}s` }}>
+                <g transform={`translate(${x} ${y}) scale(${k})`}>
+                  <path d="M0 30a22 22 0 0 1 30-26 30 30 0 0 1 54 6 20 20 0 0 1 6 40H8A20 20 0 0 1 0 30z" fill="#fff" opacity=".9" stroke="#1b1846" strokeWidth="3" />
+                </g>
               </g>
             ))}
           </svg>
@@ -129,8 +149,9 @@ export default function Home() {
           <div className="blds">
             {STOPS.map((st) => {
               const g = st.game
-              const max = g ? g.missions.length : st.special === 'library' ? ARTICLE_META.length : 0
-              const done = g ? (progress[g.id]?.length ?? 0) : st.special === 'library' ? (progress[READING_ID]?.length ?? 0) : 0
+              const extra = st.special === 'library' ? { n: ARTICLE_META.length, id: READING_ID } : st.special === 'tower' ? { n: TEST_META.length, id: TESTS_ID } : null
+              const max = g ? g.missions.length : (extra?.n ?? 0)
+              const done = g ? (progress[g.id]?.length ?? 0) : extra ? (progress[extra.id]?.length ?? 0) : 0
               const isNext = g === next && got < total
               return (
                 <Link
@@ -149,8 +170,8 @@ export default function Home() {
                         <Star key={m.id} on={k < done} size={18} />
                       ))}
                     </span>
-                  ) : st.special === 'library' ? (
-                    <span className="stars bld-count" aria-label={`Perskaityta: ${done} iš ${max}`}>
+                  ) : extra ? (
+                    <span className="stars bld-count" aria-label={`Žvaigždutės: ${done} iš ${max}`}>
                       <Star on={done > 0} size={18} /> {done} / {max}
                     </span>
                   ) : null}
@@ -159,6 +180,32 @@ export default function Home() {
             })}
           </div>
         </div>
+
+        <section className="tests-teaser" aria-labelledby="tests-h">
+          <div>
+            <h2 id="tests-h">Žinių bokštas</h2>
+            <p>Ar jau tikrai supranti, kaip mokosi DI? Penki testai po dešimt klausimų, paaiškinimai po kiekvieno atsakymo ir medaliai už gerus rezultatus.</p>
+            <Link className="btn btn-big btn-go" to="/testai">
+              Spręsti testus
+            </Link>
+          </div>
+          <ul className="tests-teaser-list">
+            {TEST_META.map((t) => {
+              const b = best[t.id]
+              const m = b === undefined ? null : medalFor(b, 10)
+              return (
+                <li key={t.id}>
+                  <Link to={`/testai/${t.id}`} style={{ ['--c' as string]: t.color }}>
+                    <span className="tt-dot" />
+                    <b>{t.title}</b>
+                    <small>{t.level}</small>
+                    {m ? <Medal kind={m} size={34} /> : <span className="tt-go">Pradėti</span>}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
 
         <section className="read-teaser" aria-labelledby="read-h">
           <div className="read-teaser-text">
@@ -209,6 +256,11 @@ export default function Home() {
               className="btn btn-danger"
               onClick={() => {
                 resetProgress()
+                try {
+                  localStorage.removeItem('smegenu-laboratorija:tests:v1')
+                } catch {
+                  /* storage may be unavailable */
+                }
                 setConfirmReset(false)
               }}
             >
